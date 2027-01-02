@@ -48,6 +48,91 @@ python -m venv .venv
 
 ---
 
+## 3A. Short User Guide
+
+### How to Run the Program
+
+1. Install Python 3.11 or newer and open PowerShell in the project root.
+2. Create the virtual environment and install dependencies:
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\pip.exe install -r requirements.txt
+   ```
+3. Run the GUI:
+   ```powershell
+   .\.venv\Scripts\python.exe main.py
+   ```
+   In the GUI, choose an input folder, choose an output folder, then click **Configure & Run**.
+4. Alternatively, run the CLI example:
+   ```powershell
+   .\.venv\Scripts\python.exe main.py --cli --input sample_data/input_stores --output sample_outputs --preset standard --highlight-rules R8 --watch-stores S015 --high-value 900 --export-dispatches
+   ```
+
+The GUI is recommended for first-time users. The CLI is useful for automated or repeated runs.
+
+### Expected Input
+
+- The input must be a folder. The program recursively scans that folder for `.xlsx`, `.xls`, and `.csv` files.
+- Each store file should contain one row per transaction and the required canonical fields, including:
+  - `Transaction_ID`
+  - `Store_ID`
+  - `Sale_Date`
+  - `SKU_Code`
+  - `Quantity`
+  - `Unit_Price`
+  - `Reported_Sales`
+- `Store_Name`, `Category`, and `Discount` are optional or have defaults.
+- Accepted aliases are listed in the Canonical Schema section below.
+- The supplied sample input is:
+  - `sample_data/input_stores/`
+  - `sample_data/demo_structural/`
+- Temporary Office lock files beginning with `~$` are ignored.
+
+### Expected Output
+
+The output folder is created automatically if it does not exist. The default output folder is `sample_outputs/`.
+
+For a normal run, the program produces:
+
+- `Master_Sales_Report_YYYYMMDD.xlsx`
+  - Consolidated sales ledger and workbook outputs.
+- `Anomaly_Audit_List_YYYYMMDD.xlsx`
+  - Audit findings, rule severity, impact amount, source lineage, review disposition, and auditor notes.
+- `Weekly_Management_Review_YYYYMMDD.pptx`
+  - Executive management review presentation.
+
+When `--export-dispatches` or the GUI dispatch option is used, the program also creates:
+
+- `store_dispatches/`
+- `{Store_ID}_{Store_Name}_Audit_Dispatch_YYYYMMDD.xlsx`
+  - One privacy-isolated correction/dispatch workbook per flagged store.
+
+If an existing Office file is open or a filename already exists, the program uses a clean versioned filename such as `*_v2.xlsx` or `*_v2.pptx` instead of overwriting the existing file.
+
+### Generate the Supplied Sample Data
+
+The repository includes a sample data generator. Run:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/generate_synthetic_data.py --seed 42 --demo-structural
+```
+
+This creates synthetic store workbooks, structural demo files, and test data under `sample_data/`. The generated data is designed to be processed by the application and includes seeded audit anomalies.
+
+### Verify the Program
+
+```powershell
+# Verify benchmark SLA and recall
+.\.venv\Scripts\python.exe scripts/benchmark_pipeline.py
+
+# Run automated tests
+.\.venv\Scripts\pytest.exe tests/ -v
+```
+
+For a successful demo, the input folder should contain valid store files, the run should complete without errors, and the output folder should contain the three main deliverables above. If dispatch export is enabled, the `store_dispatches/` folder should also contain individual store workbooks.
+
+---
+
 ## 4. Synthetic Benchmark & Automated Verification
 
 ```powershell
