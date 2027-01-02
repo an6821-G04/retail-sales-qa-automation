@@ -1,0 +1,51 @@
+Anomaly_ID,Store_ID,Source_File,Original_Row_Num,Expected_Rule,Injected_Detail
+GT-001,S004,S004_VivoCity_HarbourFront_Weekly_Sales_20261129.xlsx,116,R5,Out-of-period date 2026-11-30
+GT-002,S004,S004_VivoCity_HarbourFront_Weekly_Sales_20261129.xlsx,472,R4,Reported_Sales shifted by -8.00
+GT-003,S004,S004_VivoCity_HarbourFront_Weekly_Sales_20261129.xlsx,521,R2,Blank critical field Transaction_ID
+GT-004,S004,S004_VivoCity_HarbourFront_Weekly_Sales_20261129.xlsx,956,R3,Intra-store duplicate of TXN-S004-00571
+GT-005,S009,Weekly Report S009 Great_World.xlsx,770,R6,Unit_Price set to $0.00 (giveaway)
+GT-006,S009,Weekly Report S009 Great_World.xlsx,806,R7,Decimal-shift unit price x0.1 -> 0.78
+GT-007,S009,Weekly Report S009 Great_World.xlsx,904,R4,Reported_Sales shifted by +20.00
+GT-008,S009,Weekly Report S009 Great_World.xlsx,1063,R3,Intra-store duplicate of TXN-S009-00143
+GT-009,S015,S015_Parkway_Parade_Weekly_Sales_20261129.xlsx,246,R4,Reported_Sales shifted by +12.50
+GT-010,S015,S015_Parkway_Parade_Weekly_Sales_20261129.xlsx,454,R4,Reported_Sales shifted by +10.00
+GT-011,S015,S015_Parkway_Parade_Weekly_Sales_20261129.xlsx,900,R5,Impossible calendar date '2026-13-05'
+GT-012,S015,S015_Parkway_Parade_Weekly_Sales_20261129.xlsx,1051,R3,Intra-store duplicate of TXN-S015-00340
+GT-013,S018,Pasir_Ris_Mall_S018_sales_20261129.xlsx,372,R6,Unmarked negative quantity -1
+GT-014,S018,Pasir_Ris_Mall_S018_sales_20261129.xlsx,586,R4,Reported_Sales shifted by +12.50
+GT-015,S018,Pasir_Ris_Mall_S018_sales_20261129.xlsx,808,R2,Blank critical field Sale_Date
+GT-016,S018,Pasir_Ris_Mall_S018_sales_20261129.xlsx,982,R3,Cross-store duplicate of TXN-S002-00015 from S002
+GT-017,S022,Weekly Report S022 White_Sands.xlsx,63,R5,Out-of-period date 2026-11-30
+GT-018,S022,Weekly Report S022 White_Sands.xlsx,133,R7,Decimal-shift unit price x0.1 -> 0.28
+GT-019,S022,Weekly Report S022 White_Sands.xlsx,714,R4,Reported_Sales shifted by -15.00
+GT-020,S022,Weekly Report S022 White_Sands.xlsx,1042,R3,Intra-store duplicate of TXN-S022-00702
+GT-021,S027,S027_Sun_Plaza_Sembawang_Weekly_Sales_20261129.xlsx,14,R6,Unmarked negative quantity -2
+GT-022,S027,S027_Sun_Plaza_Sembawang_Weekly_Sales_20261129.xlsx,225,R4,Reported_Sales shifted by -15.00
+GT-023,S027,S027_Sun_Plaza_Sembawang_Weekly_Sales_20261129.xlsx,1060,R4,Reported_Sales shifted by -8.00
+GT-024,S027,S027_Sun_Plaza_Sembawang_Weekly_Sales_20261129.xlsx,1067,R3,Cross-store duplicate of TXN-S003-00033 from S003
+GT-025,S031,Weekly Report S031 Canberra_Plaza.xlsx,149,R5,Impossible calendar date '2026-11-31'
+GT-026,S031,Weekly Report S031 Canberra_Plaza.xlsx,277,R4,Reported_Sales shifted by +12.50
+GT-027,S031,Weekly Report S031 Canberra_Plaza.xlsx,665,R2,Blank critical field Quantity
+GT-028,S031,Weekly Report S031 Canberra_Plaza.xlsx,899,R6,Unmarked negative quantity -2
+GT-029,S031,Weekly Report S031 Canberra_Plaza.xlsx,1032,R3,Intra-store duplicate of TXN-S031-00536
+GT-030,S036,Admiralty_Place_S036_sales_20261129.xlsx,399,R5,Out-of-period date 2026-12-03
+GT-031,S036,Admiralty_Place_S036_sales_20261129.xlsx,583,R4,Reported_Sales shifted by -8.00
+GT-032,S036,Admiralty_Place_S036_sales_20261129.xlsx,865,R7,Decimal-shift unit price x10 -> 36.00
+GT-033,S036,Admiralty_Place_S036_sales_20261129.xlsx,937,R3,Cross-store duplicate of TXN-S002-00011 from S002
+GT-034,S042,Heartland_Mall_Kovan_S042_sales_20261129.xlsx,398,R6,Unit_Price set to $0.00 (giveaway)
+GT-035,S042,Heartland_Mall_Kovan_S042_sales_20261129.xlsx,718,R2,Blank critical field Unit_Price
+GT-036,S042,Heartland_Mall_Kovan_S042_sales_20261129.xlsx,902,R4,Reported_Sales shifted by +5.00
+GT-037,S042,Heartland_Mall_Kovan_S042_sales_20261129.xlsx,1033,R3,Intra-store duplicate of TXN-S042-00608
+GT-038,S047,Weekly Report S047 Greenwich_V.xlsx,328,R5,Impossible calendar date '2026-11-31'
+GT-039,S047,Weekly Report S047 Greenwich_V.xlsx,699,R7,Decimal-shift unit price x0.1 -> 0.30
+GT-040,S047,Weekly Report S047 Greenwich_V.xlsx,852,R4,Reported_Sales shifted by +50.00
+GT-041,S047,Weekly Report S047 Greenwich_V.xlsx,1004,R3,Cross-store duplicate of TXN-S001-00090 from S001
+GT-042,S053,Weekly Report S053 Clementi_Mall.csv,32,R5,Impossible calendar date '2026-13-05'
+GT-043,S053,Weekly Report S053 Clementi_Mall.csv,247,R2,Blank critical field Reported_Sales
+GT-044,S053,Weekly Report S053 Clementi_Mall.csv,610,R4,Reported_Sales shifted by -15.00
+GT-045,S053,Weekly Report S053 Clementi_Mall.csv,683,R6,Unmarked negative quantity -1
+GT-046,S053,Weekly Report S053 Clementi_Mall.csv,866,R4,Reported_Sales shifted by +20.00
+GT-047,S058,Weekly Report S058 West_Mall_Bukit_Batok.xlsx,33,R4,Reported_Sales shifted by +10.00
+GT-048,S058,Weekly Report S058 West_Mall_Bukit_Batok.xlsx,299,R6,Unmarked negative quantity -3
+GT-049,S058,Weekly Report S058 West_Mall_Bukit_Batok.xlsx,386,R5,Out-of-period date 2026-12-03
+GT-050,S058,Weekly Report S058 West_Mall_Bukit_Batok.xlsx,729,R7,Decimal-shift unit price x10 -> 56.00

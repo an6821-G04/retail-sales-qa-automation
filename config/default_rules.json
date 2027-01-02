@@ -1,0 +1,226 @@
+{
+  "rounding_tolerance": 0.01,
+  "price_deviation_pct": 0.30,
+  "max_single_line_qty": 500,
+  "qty_outlier_multiplier": 10.0,
+  "preferred_sheet_names": [
+    "sales",
+    "transactions",
+    "weekly_sales",
+    "store_sales",
+    "pos_sales"
+  ],
+  "return_keywords": [
+    "return",
+    "refund",
+    "exchange",
+    "void",
+    "credit",
+    "ret-",
+    "rfd-"
+  ],
+  "required_core_columns": [
+    "Transaction_ID",
+    "Store_ID",
+    "Sale_Date",
+    "SKU_Code",
+    "Quantity",
+    "Unit_Price",
+    "Reported_Sales"
+  ],
+  "r1_strict_columns": [
+    "Transaction_ID",
+    "Quantity",
+    "Unit_Price",
+    "Reported_Sales"
+  ],
+  "r2_critical_null_columns": [
+    "Transaction_ID",
+    "Sale_Date",
+    "Quantity",
+    "Unit_Price",
+    "Reported_Sales"
+  ],
+  "column_aliases": {
+    "Transaction_ID": [
+      "transaction_id",
+      "txn_id",
+      "order_id",
+      "receipt_no",
+      "invoice_no",
+      "trans_id",
+      "receipt_id",
+      "txn_no",
+      "order_no",
+      "invoice_id"
+    ],
+    "Store_ID": [
+      "store_id",
+      "outlet_id",
+      "shop_code",
+      "store_code",
+      "branch_id",
+      "branch_code",
+      "outlet_code"
+    ],
+    "Store_Name": [
+      "store_name",
+      "outlet",
+      "branch",
+      "store",
+      "outlet_name",
+      "shop_name",
+      "branch_name"
+    ],
+    "Sale_Date": [
+      "sale_date",
+      "date",
+      "transaction_date",
+      "order_date",
+      "txn_date",
+      "sales_date",
+      "receipt_date"
+    ],
+    "SKU_Code": [
+      "sku_code",
+      "sku",
+      "item_code",
+      "product_id",
+      "barcode",
+      "item_no",
+      "product_code"
+    ],
+    "Category": [
+      "category",
+      "dept",
+      "department",
+      "product_line",
+      "group",
+      "item_category",
+      "merch_group"
+    ],
+    "Quantity": [
+      "quantity",
+      "qty",
+      "units",
+      "sold_qty",
+      "unit_qty",
+      "sales_qty"
+    ],
+    "Unit_Price": [
+      "unit_price",
+      "price",
+      "selling_price",
+      "unit_rate",
+      "rate",
+      "item_price"
+    ],
+    "Discount": [
+      "discount",
+      "discount_amt",
+      "promo_deduction",
+      "disc",
+      "discount_amount",
+      "promo_amt"
+    ],
+    "Reported_Sales": [
+      "reported_sales",
+      "total_amount",
+      "net_sales",
+      "revenue",
+      "sales_amount",
+      "amount",
+      "total_sales"
+    ],
+    "Remarks": [
+      "remarks",
+      "notes",
+      "txn_type",
+      "transaction_type",
+      "status",
+      "reason",
+      "return_tag",
+      "comment"
+    ]
+  },
+  "rules": {
+    "R1": {
+      "enabled": true,
+      "severity": "ERROR",
+      "name": "Missing Core Columns",
+      "description": "Flags files missing Transaction_ID, Quantity, Unit_Price, or Reported_Sales."
+    },
+    "R2": {
+      "enabled": true,
+      "severity": "ERROR",
+      "name": "Critical Null Values",
+      "description": "Flags rows where Transaction_ID, Sale_Date, Quantity, Unit_Price, or Reported_Sales is blank/NaN."
+    },
+    "R3": {
+      "enabled": true,
+      "severity": "ERROR",
+      "name": "Duplicate Transaction IDs",
+      "description": "Detects duplicate Transaction_IDs within the same store file and across stores."
+    },
+    "R4": {
+      "enabled": true,
+      "severity": "ERROR",
+      "name": "Arithmetic Mismatch",
+      "description": "Flags rows where |(Quantity * Unit_Price - Discount) - Reported_Sales| exceeds tolerance."
+    },
+    "R5": {
+      "enabled": true,
+      "severity": "ERROR",
+      "name": "Out-of-Period / Invalid Date",
+      "description": "Flags unparseable calendar dates or valid dates outside the reporting period."
+    },
+    "R6": {
+      "enabled": true,
+      "severity": "WARNING",
+      "name": "Unmarked Negative / Zero Values",
+      "description": "Flags negative Quantity/Price lacking a Return/Refund tag, or Unit_Price = $0.00."
+    },
+    "R7": {
+      "enabled": true,
+      "severity": "WARNING",
+      "name": "Price & Discount Distortion",
+      "description": "Flags Discount > Gross Amount, or SKU Unit_Price deviating > +/- 30% from chain median."
+    },
+    "R8": {
+      "enabled": true,
+      "severity": "WARNING",
+      "name": "Extreme Quantity Outliers",
+      "description": "Flags single-line Quantity > 500 units or > 10x store SKU average."
+    },
+    "R9": {
+      "enabled": true,
+      "severity": "ERROR",
+      "name": "Store-Level Missing / Zero-Sales",
+      "description": "Cross-checks submitted files against master store roster for missing or empty outlets."
+    },
+    "R10": {
+      "enabled": true,
+      "severity": "WARNING",
+      "name": "Sales Underperformance / Drop",
+      "description": "Rolling N-week store/SKU baseline median; trigger when current-week drop exceeds threshold or current value is below P10. Formula: (baseline_median - current)/baseline_median. Default N=8, min samples=4, drop=30%, P10=10%. Standard Warning; Strict Error; Errors Only OFF."
+    },
+    "R11": {
+      "enabled": true,
+      "severity": "WARNING",
+      "name": "Sales Volatility / Instability",
+      "description": "Rolling store/SKU weekly CV and robust CV; trigger when CV=σ/μ or robust CV=1.4826*MAD/median exceeds threshold. Default CV=35%, min samples=4, positive weeks>=3, mean>0.1. Standard Warning; Strict Error; Errors Only OFF."
+    },
+    "R12": {
+      "enabled": true,
+      "severity": "WARNING",
+      "name": "Robust Statistical Outlier",
+      "description": "Current-week store/SKU peer distribution; trigger when Modified Z=0.6745*(x-median)/MAD exceeds 3.5 or x is outside Tukey IQR fences Q1-1.5*IQR / Q3+1.5*IQR. Default peer min=8. Standard Warning; Strict Error; Errors Only OFF."
+    },
+    "R13": {
+      "enabled": true,
+      "severity": "WARNING",
+      "name": "Pareto / Concentration Shift",
+      "description": "Current-week top-20% store/SKU contribution share versus rolling baseline median; trigger when absolute share change exceeds 10 percentage points. Default window=8 weeks, min samples=4. Standard Warning; Strict Error; Errors Only OFF."
+    }
+  }
+}

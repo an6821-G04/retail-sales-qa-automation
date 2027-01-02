@@ -1,0 +1,61 @@
+Store_ID,Store_Name,Region
+S001,Orchard Ion,Central
+S002,Marina Bay Sands,Central
+S003,Bugis Junction,Central
+S004,VivoCity HarbourFront,Central
+S005,Raffles City,Central
+S006,Plaza Singapura,Central
+S007,Suntec City,Central
+S008,Paragon Orchard,Central
+S009,Great World,Central
+S010,Novena Square,Central
+S011,Tiong Bahru Plaza,Central
+S012,Clarke Quay Central,Central
+S013,Tampines Mall,East
+S014,Bedok Mall,East
+S015,Parkway Parade,East
+S016,Jewel Changi,East
+S017,Changi City Point,East
+S018,Pasir Ris Mall,East
+S019,Century Square,East
+S020,Paya Lebar Quarter,East
+S021,SingPost Centre,East
+S022,White Sands,East
+S023,Eastpoint Mall,East
+S024,Kallang Wave,East
+S025,Causeway Point,North
+S026,Northpoint City,North
+S027,Sun Plaza Sembawang,North
+S028,AMK Hub,North
+S029,Junction 8 Bishan,North
+S030,Thomson Plaza,North
+S031,Canberra Plaza,North
+S032,YewTee Point,North
+S033,Woodlands Civic,North
+S034,Vista Point,North
+S035,Marsiling Mall,North
+S036,Admiralty Place,North
+S037,NEX Serangoon,North-East
+S038,Waterway Point,North-East
+S039,Compass One,North-East
+S040,Seletar Mall,North-East
+S041,Hougang Mall,North-East
+S042,Heartland Mall Kovan,North-East
+S043,Rivervale Mall,North-East
+S044,Oasis Terraces,North-East
+S045,Punggol Coast,North-East
+S046,Buangkok Square,North-East
+S047,Greenwich V,North-East
+S048,myVillage Serangoon,North-East
+S049,Jurong Point,West
+S050,JEM Jurong East,West
+S051,Westgate,West
+S052,IMM Outlet Mall,West
+S053,Clementi Mall,West
+S054,Lot One Choa Chu Kang,West
+S055,Hillion Mall,West
+S056,Bukit Panjang Plaza,West
+S057,Star Vista Buona Vista,West
+S058,West Mall Bukit Batok,West
+S059,Boon Lay Shopping,West
+S060,Pioneer Mall,West

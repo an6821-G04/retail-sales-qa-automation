@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# System / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build and packaging
+dist/
+build/
+*.spec
+
+# Generated outputs and backups
+sample_outputs/
+sample_outputs_backup/
+sample_data_backup/
+
+# Office temporary files
+~$*
+
+# Tests / caches
+.pytest_cache/
+*.log
