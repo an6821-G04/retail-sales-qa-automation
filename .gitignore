@@ -30,3 +30,6 @@ sample_data_backup/
 # Tests / caches
 .pytest_cache/
 *.log
+
+# Local course guide
+AN6821-2026T2-PythonAutomationProjectGuide-20261108.pdf
